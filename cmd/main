@@ -1,0 +1,55 @@
+#!/bin/bash
+
+set -eu
+
+APP_ROOT="${TRIM_APPDEST}"
+COMPOSE_FILE="${APP_ROOT}/docker/docker-compose.yaml"
+CONTAINER_NAME="neon-snake-web"
+PROJECT_NAME="${TRIM_APPNAME:-neon_snake}"
+
+compose() {
+    if command -v docker >/dev/null 2>&1; then
+        docker compose -p "${PROJECT_NAME}" -f "${COMPOSE_FILE}" "$@"
+        return
+    fi
+
+    if command -v docker-compose >/dev/null 2>&1; then
+        docker-compose -p "${PROJECT_NAME}" -f "${COMPOSE_FILE}" "$@"
+        return
+    fi
+
+    echo "Docker Compose is not available on this system."
+    exit 1
+}
+
+is_running() {
+    docker inspect -f '{{.State.Running}}' "${CONTAINER_NAME}" 2>/dev/null | grep -q '^true$'
+}
+
+case "${1:-}" in
+    start)
+        export TRIM_APPDEST TRIM_SERVICE_PORT
+        compose up -d
+        ;;
+    stop)
+        export TRIM_APPDEST TRIM_SERVICE_PORT
+        compose down
+        ;;
+    restart)
+        export TRIM_APPDEST TRIM_SERVICE_PORT
+        compose down
+        compose up -d
+        ;;
+    status)
+        if is_running; then
+            exit 0
+        fi
+        exit 3
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+        exit 1
+        ;;
+esac
+
+exit 0

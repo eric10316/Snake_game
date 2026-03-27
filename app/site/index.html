@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Snake</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hud-panel">
+      <p class="eyebrow">Arcade Signal</p>
+      <h1>Neon Snake</h1>
+      <p class="lede">
+        Cut tight turns through a charged grid, stack points, and keep the tail under control as the tempo climbs.
+      </p>
+
+      <div class="stats" aria-label="Game stats">
+        <div>
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="label">Best</span>
+          <strong id="best-score">0</strong>
+        </div>
+        <div>
+          <span class="label">Speed</span>
+          <strong id="speed">1x</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="start-btn" class="primary" type="button">Start Run</button>
+        <button id="pause-btn" type="button">Pause</button>
+        <button id="restart-btn" type="button">Restart</button>
+      </div>
+
+      <div class="instructions">
+        <p><span>Move</span> Arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></p>
+        <p><span>Pause</span> <kbd>Space</kbd></p>
+        <p><span>Restart</span> <kbd>Enter</kbd></p>
+      </div>
+    </section>
+
+    <section class="game-panel">
+      <div class="board-frame">
+        <canvas id="board" aria-label="Snake game board"></canvas>
+        <div class="overlay" id="overlay">
+          <p class="overlay-tag">Grid live</p>
+          <h2 id="overlay-title">Press Start</h2>
+          <p id="overlay-copy">Eat the cores, avoid the walls, and do not fold back into your own trail.</p>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <button data-direction="up" type="button" aria-label="Move up">UP</button>
+        <div class="touch-row">
+          <button data-direction="left" type="button" aria-label="Move left">LEFT</button>
+          <button data-direction="down" type="button" aria-label="Move down">DOWN</button>
+          <button data-direction="right" type="button" aria-label="Move right">RIGHT</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

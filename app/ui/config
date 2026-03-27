@@ -1,0 +1,14 @@
+{
+  ".url": {
+    "neon_snake": {
+      "title": "Neon Snake",
+      "desc": "Play the Neon Snake arcade game from the fnOS desktop.",
+      "icon": "images/icon.png",
+      "type": "iframe",
+      "protocol": "http",
+      "port": "8080",
+      "url": ":8080/",
+      "allUsers": true
+    }
+  }
+}
